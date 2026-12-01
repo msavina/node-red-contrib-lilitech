@@ -61,6 +61,7 @@ describe('metering-sensors family', function () {
         assert.deepStrictEqual(meteringSensors.outputExtras('activeEnergyRelativeLaValueTimestamp'), {});
         assert.deepStrictEqual(meteringSensors.outputExtras('powerFactorLaValue'), {});
         assert.deepStrictEqual(meteringSensors.outputExtras('levelValue'), { unit: 'm' });
+        assert.deepStrictEqual(meteringSensors.outputExtras('flowRateValue'), { unit: 'm³/h' });
         assert.strictEqual(meteringSensors.outputValue('voltageLaValue', 229.89999389648438), 229.9);
         assert.strictEqual(meteringSensors.outputValue('activeEnergyRelativeLaValueTimestamp', 1700000000123), 1700000000123);
     });
@@ -74,6 +75,8 @@ describe('metering-sensors family', function () {
         // Senza activePowerInfo la potenza non si mostra
         assert.strictEqual(meteringSensors.status({ ...three, totalActivePowerValue: 900, activeEnergyAbsoluteTotalValue: 1000 }).text, '1.0 kWh');
         assert.strictEqual(meteringSensors.status({ typeId: 'temperatureSensor', temperatureValue: 21.456 }).text, '21.46 °C');
+        assert.strictEqual(meteringSensors.status({ typeId: 'flowMeter', flowRateValue: 12.345 }).text, '12.35 m³/h');
+        assert.deepStrictEqual(meteringSensors.readableItems({ typeId: 'flowMeter', keepAlive: true }), ['flowRateValue', 'sensorLoss']);
         const lost = meteringSensors.status({ typeId: 'levelSensor', levelValue: 1.2, keepAlive: true, sensorLoss: true });
         assert.deepStrictEqual([lost.fill, lost.text], ['red', '1.2 m · Sensor Lost']);
         const battery = meteringSensors.status({ typeId: 'levelSensor', levelValue: 1.2, lowBatteryDetection: true, lowBattery: true });

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+
+- Metering sensor node: new `flowMeter` type, emits `flowRateValue` (flow rate in m³/h, `msg.unit` = `m³/h`).
+
 ## 1.0.0
 
 - First stable release.
